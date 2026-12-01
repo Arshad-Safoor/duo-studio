@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Duo Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#f4f7fb;--bg2:#d6e2f2;--ink:#14233a;--mut:#5a6b82;--card:#ffffffcc;--acc:#1f4e8c;--acc2:#5b8bd0;--line:#cfd9e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0e1722;--bg2:#1b2a3d;--ink:#e8eef7;--mut:#9fb2cc;--card:#162233cc;--line:#2f4361}}
+:root[data-theme="dark"]{--bg1:#0e1722;--bg2:#1b2a3d;--ink:#e8eef7;--mut:#9fb2cc;--card:#162233cc;--line:#2f4361}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 20% 0,var(--bg2),transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2));background-color:var(--bg1);background-attachment:fixed;overflow-x:hidden}
+header{text-align:center;padding:20px 14px 6px}
+h1{font-family:Poppins,sans-serif;color:var(--acc);margin:0;font-size:clamp(2rem,7vw,3rem);text-shadow:0 3px 0 #fff6}
+.sub{margin:2px 0 0;color:var(--mut)}
+main{max-width:960px;margin:auto;padding:10px 14px 40px;position:relative;z-index:2}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 12px 40px #1f3a5f26;margin-bottom:16px}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:11px 22px;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;cursor:pointer;box-shadow:0 5px 14px #1f3a5f55;transition:transform .15s}
+button:hover{transform:translateY(-2px) scale(1.03)}button:active{transform:scale(.97)}button:disabled{opacity:.5;transform:none}
+button.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.big{font-size:1.15rem;padding:15px 34px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.hide{display:none!important}
+.choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.choose .opt{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;text-align:center}
+.choose .opt .e{font-size:2.6rem}
+.steps{margin:0;padding-left:20px;color:var(--mut);line-height:1.7}
+.steps b{color:var(--ink)}
+.codebox{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.codebox span,.codebox input{width:62px;height:76px;border-radius:18px;background:#fff;color:#1f3a5f;border:2px solid var(--acc2);font:900 2.6rem Inter,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 5px 14px #1f3a5f2e}
+.codebox input{padding:0}
+#code4{display:flex;gap:10px}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:.9rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#bbb}.dot.ok{background:#2ecc71;box-shadow:0 0 8px #2ecc71}.dot.wait{background:#f5a623;animation:pu 1s infinite}
+@keyframes pu{50%{opacity:.3}}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.lights{height:18px;margin-bottom:-9px;position:relative;z-index:3;background:radial-gradient(circle,#ffe27a 38%,transparent 42%) 0 0/34px 18px repeat-x;filter:drop-shadow(0 0 5px #ffd54a)}
+#stage{position:relative;display:flex;border-radius:26px;overflow:hidden;border:8px solid var(--acc);background:#0b1119;aspect-ratio:16/9;box-shadow:0 14px 40px #1f3a5f55}
+#stage video{width:50%;height:100%;object-fit:cover;transform:scaleX(-1);background:#18222f}
+#stage .tag{position:absolute;bottom:10px;padding:3px 12px;border-radius:999px;background:#000a;color:#fff;font-size:.8rem}
+#stage::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:#fff8}
+#cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 clamp(4rem,18vw,9rem) Poppins,sans-serif;color:#fff;text-shadow:0 0 30px var(--acc),0 0 8px #000;pointer-events:none;z-index:2}
+#cd.p{animation:pop .9s}
+@keyframes pop{0%{transform:scale(1.8);opacity:0}30%{opacity:1}100%{transform:scale(.8);opacity:.2}}
+#fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s;z-index:3}
+.prog{display:flex;gap:12px;justify-content:center;margin:14px 0}
+.prog div{width:92px;aspect-ratio:600/340;border-radius:12px;border:2px dashed var(--acc2);background:var(--card);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--acc2);font-weight:800}
+.prog canvas{width:100%;height:100%;display:block}
+#edit .wrap{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+#strip{width:min(100%,330px);border-radius:10px;box-shadow:0 12px 34px #0005;touch-action:none;cursor:grab}
+.opts{flex:1;min-width:280px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;padding:10px 6px}
+.pane{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.pane button{padding:10px 6px;border-radius:16px;font-size:.88rem}
+.pane .st{font-size:1.9rem;padding:6px}
+.sw{height:34px;border-radius:10px;margin-bottom:4px;border:1px solid #0002}
+input.cap{width:100%;padding:12px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin:12px 0}
+.hint{color:var(--mut);font-size:.85rem;margin:6px 0}
+.fh{position:fixed;top:100%;animation:fl linear infinite;z-index:1;pointer-events:none;opacity:.7}
+@keyframes fl{to{transform:translateY(-115vh) rotate(40deg)}}
+</style></head><body>
+<header><h1>Duo Studio</h1><p class="sub">Two cameras. One studio. Any distance.</p></header>
+<main>
+<section id="lobby">
+ <div id="pick" class="choose">
+  <div class="opt card"><div class="e">🎥</div><h3>Start a booth</h3><p class="hint">Get a 4-digit code and share it with the other participant.</p><button class="big" onclick="host()">Create booth</button></div>
+  <div class="opt card"><div class="e">🔑</div><h3>Join a booth</h3><p class="hint">Received a code? Enter it here.</p><button class="big" onclick="showJoin()">Enter code</button></div>
+ </div>
+ <div id="hostUI" class="card hide" style="text-align:center"><h3>Your booth code</h3><div class="codebox" id="hc"></div>
+  <div class="chip"><span class="dot wait" id="hd"></span><span id="hs">Waiting for the other participant to join…</span></div>
+  <div class="row" style="margin-top:14px"><button class="alt" onclick="copyCode()">📋 Copy invite</button></div></div>
+ <div id="joinUI" class="card hide" style="text-align:center"><h3>Enter the 4-digit code</h3><div class="codebox" id="gc"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"></div>
+  <div class="chip"><span class="dot wait" id="gd"></span><span id="gs">Waiting for code…</span></div></div>
+ <div class="card"><h3 style="margin-top:0">How it works remotely</h3><ol class="steps">
+  <li><b>You</b> tap <b>Create booth</b> and allow the camera.</li>
+  <li>Send the <b>4-digit code</b> and this page's link to the other participant.</li>
+  <li><b>Participant</b> opens the same link, taps <b>Enter code</b>, allows camera.</li>
+  <li>You appear side by side. Either of you taps <b>Take 4 photos</b> (or press Space).</li>
+  <li>Pick frames, filters and stickers, then download your strip</li></ol></div>
+</section>
+<section id="booth" class="hide">
+ <div class="bar"><span class="chip"><span class="dot ok"></span><span id="who">Connected</span></span><span class="chip">Code <b id="cc"></b></span></div>
+ 
+ <div id="stage"><video id="vL" autoplay playsinline muted></video><video id="vR" autoplay playsinline></video><span class="tag" id="tl" style="left:10px">You</span><span class="tag" id="tr" style="right:10px">Them</span><div id="cd"></div><div id="fl"></div></div>
+ <div class="prog" id="prog"></div>
+ <div class="row"><button class="big" id="go" onclick="start(true)">📸 Take 4 photos</button></div>
+ <p class="hint" style="text-align:center">Tip: stand close to the camera and press Space to start</p>
+</section>
+<section id="edit" class="card hide"><div class="wrap">
+ <canvas id="strip"></canvas>
+ <div class="opts">
+  <div class="tabs" id="tabs"><button onclick="tab(0)">🖼 Frames</button><button class="alt" onclick="tab(1)">🎨 Filters</button><button class="alt" onclick="tab(2)">✨ Stickers</button></div>
+  <div class="pane" id="pane"></div>
+  <p class="hint" id="th"></p>
+  <input class="cap" id="cap" value="Remote Team Session" maxlength="28" aria-label="Caption">
+  <div class="row"><button onclick="dl()">⬇ Download</button><button class="alt" onclick="undo()">↶ Undo sticker</button><button class="alt" onclick="again()">🔁 Retake</button></div>
+ </div></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let pc,dc,room,local,isHost=false,busy=false,photos=[],code='',polite=false;
+const cfg={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const setS=(a,b,t,s)=>{$(a).textContent=t;$(b).className='dot '+s};
+async function cam(){try{local=await navigator.mediaDevices.getUserMedia({video:{width:1280,height:720},audio:false});$('vL').srcObject=local;return 1}catch(e){alert('Please allow camera access (open the link in its own browser tab if blocked).');return 0}}
+const loadPeer=()=>window.Peer?Promise.resolve():new Promise((r,j)=>{const x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';x.onload=r;x.onerror=()=>j('Could not load connection helper. Check internet.');document.head.appendChild(x)});
+async function peerRoom(name,h){await loadPeer();name='lvb26'+name;return new Promise((res,rej)=>{const hs=[];let conn;const r={on:(t,f)=>hs.push(f),emit:(t,d)=>{conn&&conn.open&&conn.send(d)}};
+ const bind=c=>{conn=c;c.on('data',d=>hs.forEach(f=>f({isMe:false,data:d})))};
+ const p=new Peer(h?name:undefined);p.on('error',e=>{err(e.type=='unavailable-id'?'Code already in use, tap Create again':e.type=='peer-unavailable'?'No booth found with that code':'Network error: '+e.type);rej(e)});
+ if(h){p.on('open',()=>res(r));p.on('connection',bind)}else p.on('open',()=>{const c=p.connect(name,{reliable:true});bind(c);c.on('open',()=>res(r))})})}
+async function connect(){try{if(typeof claude!='undefined'){const c=await claude.use('room');if(c)return c}return{join:peerRoom}}catch(e){return{join:peerRoom}}}
+function err(e){const m=typeof e=='string'?e:(e&&e.message)||'Unknown error';let b=$('errb');if(!b){b=document.createElement('div');b.id='errb';b.className='card';b.style.cssText='border-color:#1f4e8c;color:#1f3a5f';$('lobby').prepend(b)}b.textContent='⚠ '+m}
+function mk(){pc=new RTCPeerConnection(cfg);local.getTracks().forEach(t=>pc.addTrack(t,local));pc.ontrack=e=>{$('vR').srcObject=e.streams[0]};
+ pc.onconnectionstatechange=()=>{if(pc.connectionState=='connected')enter();if(pc.connectionState=='failed')alert('Connection failed. Try again or switch network.')}}
+const ice=()=>new Promise(r=>{if(pc.iceGatheringState=='complete')return r();pc.onicegatheringstatechange=()=>pc.iceGatheringState=='complete'&&r();setTimeout(r,3500)});
+function wire(c){dc=c;c.onmessage=e=>{if(e.data=='snap'&&!busy)start(false)}}
+async function host(){try{const c=await connect();if(!c)return;code=String(Math.floor(1000+Math.random()*9000));
+ $('pick').classList.add('hide');$('hostUI').classList.remove('hide');$('hc').innerHTML=[...code].map(d=>`<span>${d}</span>`).join('');
+ room=await c.join('booth'+code,true);isHost=true;
+ room.on('sig',async m=>{if(m.isMe)return;const d=m.data;
+  if(d.t=='hello'&&!pc){if(!local&&!await cam())return;setS('hs','hd','Participant found! Connecting…','ok');mk();wire(pc.createDataChannel('c'));await pc.setLocalDescription(await pc.createOffer());await ice();room.emit('sig',{t:'offer',sdp:pc.localDescription.toJSON()})}
+  if(d.t=='answer'&&pc)await pc.setRemoteDescription(d.sdp)},e=>err(e));
+ cam()}catch(e){err(e);$('pick').classList.remove('hide');$('hostUI').classList.add('hide')}}
+function showJoin(){$('pick').classList.add('hide');$('joinUI').classList.remove('hide');const ins=[...$('gc').children];
+ ins.forEach((el,i)=>{el.oninput=()=>{el.value=el.value.replace(/\D/g,'');if(el.value&&ins[i+1])ins[i+1].focus();const v=ins.map(x=>x.value).join('');if(v.length==4)join(v)};el.onkeydown=e=>{if(e.key=='Backspace'&&!el.value&&ins[i-1])ins[i-1].focus()}});ins[0].focus();$('gs').textContent='Type the code you received'}
+async function join(v){if(code)return;code=v;setS('gs','gd','Opening camera…','wait');if(!await cam()){code='';return}const c=await connect();if(!c){code='';return}
+ setS('gs','gd','Looking for booth '+v+'…','wait');room=await c.join('booth'+v);
+ room.on('sig',async m=>{if(m.isMe)return;const d=m.data;
+  if(d.t=='offer'){setS('gs','gd','Found! Connecting…','ok');mk();pc.ondatachannel=e=>wire(e.channel);await pc.setRemoteDescription(d.sdp);await pc.setLocalDescription(await pc.createAnswer());await ice();room.emit('sig',{t:'answer',sdp:pc.localDescription.toJSON()})}});
+ room.emit('sig',{t:'hello'});const tr=setInterval(()=>{if(pc||$('booth').offsetParent)return clearInterval(tr);room.emit('sig',{t:'hello'})},3000)}
+function copyCode(){const t=`Join my Duo Studio Code: ${code}\n${location.href}`;navigator.clipboard?.writeText(t)}
+function enter(){if(!isHost){$('vL').style.order=2;$('tl').textContent='Them';$('tr').textContent='You'}$('lobby').classList.add('hide');$('cc').textContent=code;show('booth');initProg()}
+async function solo(){}
+function show(id){$('lobby').classList.add('hide');['booth','edit'].forEach(x=>$(x).classList.toggle('hide',x!=id))}
+function initProg(){$('prog').innerHTML=[1,2,3,4].map(n=>`<div>${n}</div>`).join('')}
+const L=()=>isHost?$('vL'):$('vR'),R=()=>isHost?$('vR'):$('vL');
+function cover(c,v,x,y,w,h){const vw=v.videoWidth||16,vh=v.videoHeight||9,s=Math.max(w/vw,h/vh),sw=w/s,sh=h/s;c.save();c.translate(x+w,y);c.scale(-1,1);c.drawImage(v,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,w,h);c.restore()}
+async function start(send){if(busy)return;busy=true;if(send&&dc&&dc.readyState=='open')dc.send('snap');
+ photos=[];initProg();$('go').disabled=true;const slots=$('prog').children;
+ for(let i=0;i<4;i++){for(let n=3;n>0;n--){const d=$('cd');d.textContent=n;d.className='';void d.offsetWidth;d.className='p';await sleep(1000)}$('cd').textContent='';
+  const c=document.createElement('canvas');c.width=600;c.height=340;const x=c.getContext('2d');cover(x,L(),0,0,300,340);cover(x,R(),300,0,300,340);
+  x.fillStyle='#fff8';x.fillRect(298,0,4,340);photos.push(c);slots[i].textContent='';slots[i].appendChild(c.cloneNode()).getContext('2d').drawImage(c,0,0);
+  $('fl').style.opacity=1;await sleep(90);$('fl').style.opacity=0;await sleep(700)}
+ busy=false;$('go').disabled=false;edit()}
+document.addEventListener('keydown',e=>{if(e.code=='Space'&&!$('booth').classList.contains('hide')&&e.target.tagName!='INPUT'){e.preventDefault();start(true)}});
+const W=760,H=1700,PX=80,PW=600,PH=340,GAP=36,TOP=120;
+const frames=['Navy','Grid','Charcoal','Classic','Sage'],filters={None:'none',Soft:'sepia(.35) hue-rotate(-20deg) saturate(1.6)',Vintage:'sepia(.6) contrast(.9) brightness(1.05)','B&W':'grayscale(1)',Glow:'brightness(1.1) saturate(1.3) blur(.6px)',Warm:'saturate(1.4) hue-rotate(-10deg) brightness(1.05)',Cool:'saturate(1.2) hue-rotate(15deg) brightness(1.05)'};
+const stk=['⭐','✅','🏆','💼','📌','🎯','💡','🚀','📅','🔖','🌟','📣','🤝','🎓','☕','🔔'];
+const grad={Navy:['#6f93c4','#1f3a5f'],Charcoal:['#2b3340','#12171f'],Classic:['#ffffff','#f3f5f8'],Sage:['#dfe9e3','#b9cdc2'],Grid:['#f4f7fb','#f4f7fb']};
+let fr=0,fi='None',stickers=[],drag=null,tb=0;const S=$('strip'),sx=S.getContext('2d');S.width=W;S.height=H;
+function tab(i){tb=i;[...$('tabs').children].forEach((b,j)=>b.className=j==i?'':'alt');pane()}
+function pane(){const p=$('pane');
+ if(tb==0){p.innerHTML=frames.map((f,i)=>`<button class="alt ${i==fr?'on':''}" onclick="fr=${i};pane();draw()"><div class="sw" style="background:linear-gradient(135deg,${grad[f][0]},${grad[f][1]})"></div>${f}</button>`).join('');$('th').textContent=''}
+ if(tb==1){p.innerHTML=Object.keys(filters).map(f=>`<button class="alt ${f==fi?'on':''}" onclick="fi='${f}';pane();draw()">${f}</button>`).join('');$('th').textContent=''}
+ if(tb==2){p.innerHTML=stk.map(s=>`<button class="alt st" onclick="addS('${s}')">${s}</button>`).join('');$('th').textContent='Tap to add, then drag. Stickers stay on the frame, never on your faces'}}
+const CF=typeof sx.filter=='string';let fc={};
+const FM={Soft:[1.1,.1,0,22,0,.9,.05,0,.1,.05,1,12],Vintage:[.55,.77,.19,0,.35,.69,.17,0,.27,.53,.13,0],'B&W':[.3,.59,.11,0,.3,.59,.11,0,.3,.59,.11,0],Glow:[1.25,.1,0,10,0,1.25,.1,10,.05,.05,1.2,10],Warm:[1.18,.05,0,5,0,1.05,0,0,0,0,.85,0],Cool:[.9,0,.05,0,0,1.02,.05,0,.05,.05,1.15,8]};
+function fx(p,i){if(fi=='None')return p;const k=fi+i;if(fc[k])return fc[k];const c=document.createElement('canvas');c.width=p.width;c.height=p.height;const x=c.getContext('2d');x.drawImage(p,0,0);const m=FM[fi],d=x.getImageData(0,0,c.width,c.height),a=d.data;for(let j=0;j<a.length;j+=4){const r=a[j],g=a[j+1],b=a[j+2];a[j]=m[0]*r+m[1]*g+m[2]*b+m[3];a[j+1]=m[4]*r+m[5]*g+m[6]*b+m[7];a[j+2]=m[8]*r+m[9]*g+m[10]*b+m[11]}x.putImageData(d,0,0);return fc[k]=c}
+function edit(){fc={};show('edit');stickers=[];tab(0);draw()}
+function again(){show('booth');initProg()}
+const SZ=60,hit=(x,y)=>{for(let i=0;i<4;i++){const py=TOP+i*(PH+GAP);if(x+SZ/2>PX&&x-SZ/2<PX+PW&&y+SZ/2>py&&y-SZ/2<py+PH)return 1}return x<SZ/2||x>W-SZ/2||y<SZ/2||y>H-SZ/2};
+function addS(s){let x,y,n=0;do{const side=Math.random()<.75;x=side?(Math.random()<.5?40:W-40):PX+40+Math.random()*(PW-80);y=side?TOP+Math.random()*(4*PH+3*GAP):(Math.random()<.5?TOP-GAP+10:H-80+Math.random()*30);n++}while(hit(x,y)&&n<60);stickers.push({s,x,y});draw()}
+function undo(){stickers.pop();draw()}
+function draw(){const t=frames[fr],dark=t=='Charcoal'||t=='Navy',g=grad[t],gr=sx.createLinearGradient(0,0,W,H);gr.addColorStop(0,g[0]);gr.addColorStop(1,g[1]);sx.fillStyle=gr;sx.fillRect(0,0,W,H);
+ sx.textAlign='center';sx.textBaseline='alphabetic';
+ if(t=='Grid'){sx.strokeStyle='#c9d4e3';sx.lineWidth=1;for(let x=0;x<W;x+=40){sx.beginPath();sx.moveTo(x,0);sx.lineTo(x,H);sx.stroke()}for(let y=0;y<H;y+=40){sx.beginPath();sx.moveTo(0,y);sx.lineTo(W,y);sx.stroke()}}
+ if(t=='Charcoal'){sx.fillStyle='#ffffff10';for(let y=30;y<H;y+=36)for(let x=30;x<W;x+=36){sx.beginPath();sx.arc(x,y,2,0,7);sx.fill()}}
+ if(t=='Sage'){sx.fillStyle='#ffffff55';sx.fillRect(0,0,W,12);sx.fillRect(0,H-12,W,12)}
+ const ink=dark?'#cfe0f7':'#1f3a5f';sx.fillStyle=ink;sx.font='54px Poppins,sans-serif';sx.fillText('Duo Studio',W/2,80);
+ photos.forEach((p,i)=>{const y=TOP+i*(PH+GAP);sx.save();sx.shadowColor='#0004';sx.shadowBlur=14;sx.fillStyle='#fff';sx.fillRect(PX-6,y-6,PW+12,PH+12);sx.restore();sx.save();if(CF)sx.filter=filters[fi];sx.drawImage(CF?p:fx(p,i),PX,y);sx.restore()});
+ sx.fillStyle=ink;sx.font='40px Poppins,sans-serif';sx.fillText($('cap').value,W/2,H-62);
+ sx.font='22px Inter,sans-serif';sx.globalAlpha=.7;sx.fillText(new Date().toLocaleDateString(),W/2,H-24);sx.globalAlpha=1;
+ sx.font=SZ+'px serif';sx.textBaseline='middle';stickers.forEach(o=>sx.fillText(o.s,o.x,o.y))}
+$('cap').oninput=draw;
+const pt=e=>{const r=S.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
+S.onpointerdown=e=>{const p=pt(e);drag=[...stickers].reverse().find(o=>Math.hypot(o.x-p.x,o.y-p.y)<SZ*.7)||null;if(drag)S.setPointerCapture(e.pointerId)};
+S.onpointermove=e=>{if(!drag)return;const p=pt(e);if(!hit(p.x,p.y)){drag.x=p.x;drag.y=p.y}else if(!hit(p.x,drag.y))drag.x=p.x;else if(!hit(drag.x,p.y))drag.y=p.y;draw()};
+S.onpointerup=()=>drag=null;
+async function dl(){const b=await new Promise(r=>S.toBlob(r,'image/png'));try{const d=await claude.use('downloads');if(d)return await d.save({filename:'duo-studio.png',data:b})}catch(e){if(e&&e.code=='declined')return}
+ const f=new File([b],'duo-studio.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{return await navigator.share({files:[f],title:'Duo Studio'})}catch(e){if(e.name=='AbortError')return}}
+ const u=URL.createObjectURL(b),a=document.createElement('a');a.download='duo-studio.png';a.href=u;a.click();setTimeout(()=>{if(/iP(hone|ad|od)/.test(navigator.userAgent))window.open(u)},300)}
+</script></body></html>
