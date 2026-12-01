@@ -1,37 +1,56 @@
-Duo Studio
+# Duo Booth
 
-A browser-based remote photobooth. Two people on different devices join with a 4-digit code, appear side by side on camera, take four photos together, and download a finished photo strip.
+**Duo Booth** is a browser-based online photobooth that allows two people in different locations to capture photos together in real time.
 
-Features
-Join with a simple 4-digit code, no sign-up
-Live side-by-side video; host on the left, guest on the right on both devices
-Synchronized countdown and 4-photo capture
-5 frames, 7 filters and 16 stickers (stickers stay off the photos)
-Editable caption and PNG download
-Works on desktop, Android and iOS (Safari share sheet for saving)
+Users can connect through a simple 4-digit room code, take a series of four photos, and customize their photo strips with frames, filters, and stickers.
 
-How to use
-Open the live page over https://.
-Host: tap Create booth, allow the camera, and share the 4-digit code and page link.
-Guest: open the same link, tap Enter code, type the code, and allow the camera.
-Either person taps Take 4 photos (or presses Space).
-Choose a frame, filter and stickers, then tap Download.
+## Features
 
-Tech
-HTML, CSS and vanilla JavaScript (single file, no build step)
-WebRTC for peer-to-peer video
-PeerJS public server for code-based pairing only
-Canvas API for capture, filters, frames and export
-Deploy (GitHub Pages)
-Upload index.html to a public repository.
-Go to Settings → Pages, choose Deploy from a branch, select main and / (root), then save.
-Open https://<username>.github.io/<repository>/.
+- **Remote Connection:** Connect two users using a 4-digit code.
+- **Live Camera:** Real-time video communication using WebRTC.
+- **Synchronized Capture:** Capture four photos together.
+- **Photo Customization:** Choose frames, filters, and stickers.
+- **Photo Export:** Download customized photo strips as PNG.
+- **Cross-Platform Support:** Works on desktop and mobile browsers, including iOS Safari.
 
-Notes
-The camera works only on https:// or localhost, not on file://.
-The booth code is valid while the host's page stays open.
-Strict networks or firewalls may block the direct video connection.
-Use Chrome (Android) or Safari (iOS), not in-app browsers.
-License
+## Technologies Used
 
-MIT
+- HTML5
+- CSS3
+- JavaScript
+- WebRTC
+- PeerJS
+- HTML5 Canvas
+
+## How It Works
+
+1. One user creates a booth and receives a 4-digit code.
+2. The second user joins using the same code.
+3. Both users connect through their cameras.
+4. Capture four synchronized photos.
+5. Customize the photo strip with frames, filters, and stickers.
+6. Download the final photo strip.
+
+## Getting Started
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+   ```
+
+2. Open the project using a local development server or deploy it using GitHub Pages.
+
+3. Allow camera access when prompted.
+
+4. Share the website link and 4-digit booth code with another user.
+
+**Note:** Camera access requires HTTPS or localhost. Both users need an internet connection for remote sessions.
+
+## Deployment
+
+The project can be deployed for free using GitHub Pages.
+
+## License
+
+This project is open-source. Add a license file if you intend to distribute it under a specific open-source license.
