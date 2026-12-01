@@ -1,17 +1,19 @@
 # Duo Booth
 
-**Duo Booth** is a browser-based online photobooth that allows two people in different locations to capture photos together in real time.
+A simple, browser-based remote photobooth that lets two people in different locations capture photos together in real time.
 
-Users can connect through a simple 4-digit room code, take a series of four photos, and customize their photo strips with frames, filters, and stickers.
+🌐 **Live Demo:** https://euphonious-travesseiro-296336.netlify.app/
 
 ## Features
 
-- **Remote Connection:** Connect two users using a 4-digit code.
-- **Live Camera:** Real-time video communication using WebRTC.
-- **Synchronized Capture:** Capture four photos together.
-- **Photo Customization:** Choose frames, filters, and stickers.
-- **Photo Export:** Download customized photo strips as PNG.
-- **Cross-Platform Support:** Works on desktop and mobile browsers, including iOS Safari.
+- **4-Digit Room Code:** Create and join private photo sessions.
+- **Live Video:** Connect two cameras using WebRTC.
+- **Synchronized Photos:** Capture four photos together.
+- **Custom Frames:** Choose from multiple photo strip designs.
+- **Filters:** Apply different visual effects.
+- **Stickers:** Customize photo strips with draggable stickers.
+- **Download:** Export your final photo strip as a PNG.
+- **Cross-Platform:** Supports desktop and mobile browsers, including iOS Safari.
 
 ## Technologies Used
 
@@ -22,35 +24,40 @@ Users can connect through a simple 4-digit room code, take a series of four phot
 - PeerJS
 - HTML5 Canvas
 
-## How It Works
+## Project Structure
 
-1. One user creates a booth and receives a 4-digit code.
-2. The second user joins using the same code.
-3. Both users connect through their cameras.
-4. Capture four synchronized photos.
-5. Customize the photo strip with frames, filters, and stickers.
-6. Download the final photo strip.
+This project is built entirely within a single HTML file.
 
-## Getting Started
+```text
+duo-booth/
+└── index.html
+```
 
-1. Clone this repository:
+The HTML file contains the complete structure, styling, and JavaScript functionality. No frontend frameworks or custom backend are required.
 
-   ```bash
-   git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-   ```
+## How to Use
 
-2. Open the project using a local development server or deploy it using GitHub Pages.
-
-3. Allow camera access when prompted.
-
-4. Share the website link and 4-digit booth code with another user.
-
-**Note:** Camera access requires HTTPS or localhost. Both users need an internet connection for remote sessions.
+1. Open the [Duo Booth website](https://euphonious-travesseiro-296336.netlify.app/).
+2. Click **Create Booth** to generate a 4-digit code.
+3. Share the website link and code with your friend.
+4. Your friend opens the same website and joins using the code.
+5. Allow camera access on both devices.
+6. Capture four photos together.
+7. Customize your photo strip and download it.
 
 ## Deployment
 
-The project can be deployed for free using GitHub Pages.
+The project is deployed using **Netlify** and can be accessed through its public HTTPS link.
+
+## Requirements
+
+- Internet connection on both devices.
+- Camera permissions enabled.
+- A modern browser with WebRTC support.
+- HTTPS access for camera functionality.
+
+**Note:** PeerJS is used for connection setup, while WebRTC handles peer-to-peer video communication. Connection availability may depend on network restrictions.
 
 ## License
 
-This project is open-source. Add a license file if you intend to distribute it under a specific open-source license.
+Open-source project. Add a LICENSE file if distributing under a specific license.
